@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: 'Inter', system-ui, sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-slate-50 text-body antialiased min-h-screen relative overflow-x-hidden;
+        background: radial-gradient(circle at top left, #f0f9ff 0%, #e0f2fe 100%);
+    }
+
+    /* Subtle background glow/blobs */
+    body::before {
+        content: '';
+        position: fixed;
+        top: -10%;
+        left: -10%;
+        width: 60%;
+        height: 60%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+        z-index: -1;
+        pointer-events: none;
+    }
+    
+    body::after {
+        content: '';
+        position: fixed;
+        bottom: -10%;
+        right: -10%;
+        width: 50%;
+        height: 50%;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(249, 115, 22, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply text-heading font-extrabold tracking-tight;
+    }
+}
+
+@layer components {
+    /* Glassmorphic Panel Base */
+    .glass-panel {
+        @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-glass;
+    }
+
+    /* Card Component */
+    .card {
+        @apply glass-panel rounded-2xl shadow-card relative overflow-hidden transition-all duration-300;
+    }
+
+    .card::before {
+        content: '';
+        @apply absolute inset-0 bg-gradient-to-br from-white/40 to-white/0 pointer-events-none;
+    }
+
+    .card-hover {
+        @apply transform hover:-translate-y-1 hover:shadow-card-hover hover:border-primary-200 hover:bg-white/80;
+    }
+
+    /* Button Components */
+    .btn {
+        @apply inline-flex items-center justify-center font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 overflow-hidden relative active:scale-95;
+    }
+
+    .btn-primary {
+        @apply btn bg-gradient-to-r from-primary-600 to-primary-500 text-white shadow-btn hover:shadow-btn-hover hover:-translate-y-0.5 focus:ring-primary-500 border border-transparent rounded-xl px-5 py-2.5;
+    }
+
+    .btn-secondary {
+        @apply btn bg-gradient-to-r from-secondary-500 to-secondary-400 text-white shadow-[0_4px_14px_0_rgba(249,115,22,0.39)] hover:shadow-[0_6px_20px_rgba(249,115,22,0.23)] hover:-translate-y-0.5 focus:ring-secondary-400 border border-transparent rounded-xl px-5 py-2.5;
+    }
+
+    .btn-outline {
+        @apply btn border-2 border-primary-200 bg-white/50 backdrop-blur-sm text-primary-600 hover:border-primary-500 hover:bg-primary-50 focus:ring-primary-500 rounded-xl px-5 py-2.5;
+    }
+
+    .btn-ghost {
+        @apply btn text-body hover:bg-slate-100/80 rounded-xl px-5 py-2.5;
+    }
+
+    /* Badge Components */
+    .badge {
+        @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest shadow-sm border border-white/60 bg-white/50 backdrop-blur-sm;
+    }
+
+    .badge-success {
+        @apply text-success-700 border-success-200 bg-success-50/80;
+    }
+
+    .badge-warning {
+        @apply text-secondary-700 border-secondary-200 bg-secondary-50/80;
+    }
+
+    .badge-primary {
+        @apply text-primary-700 border-primary-200 bg-primary-50/80;
+    }
+
+    /* Input Components */
+    .input {
+        @apply w-full bg-white/60 backdrop-blur-md border border-slate-200/60 rounded-xl px-4 py-3 text-heading placeholder-muted focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent focus:bg-white transition-all duration-300 shadow-sm;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar-link {
+        @apply flex items-center gap-3 px-4 py-3 rounded-xl text-body font-medium hover:bg-white/60 hover:text-primary-600 hover:shadow-sm transition-all duration-300 relative overflow-hidden;
+    }
+
+    .sidebar-link-active {
+        @apply sidebar-link bg-gradient-to-r from-primary-600 to-primary-500 text-white shadow-btn hover:bg-primary-600 hover:text-white border border-transparent;
+    }
+
+    /* Stats Card */
+    .stats-card {
+        @apply card p-6 flex flex-col gap-2 border-white/70;
+    }
+
+    .stats-value {
+        @apply text-4xl font-extrabold text-heading bg-clip-text text-transparent bg-gradient-to-br from-slate-800 to-slate-500;
+    }
+
+    .stats-label {
+        @apply text-sm text-muted uppercase tracking-widest font-semibold;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-300/50 rounded-full hover:bg-slate-400/80 backdrop-blur-sm transition-colors;
+}
+
+/* Animations */
+@keyframes slide-in-up {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animate-slide-in-up {
+    animation: slide-in-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.animate-fade-in {
+    animation: fade-in 0.3s ease-out forwards;
+}
